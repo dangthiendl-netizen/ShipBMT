@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ship Nhanh BMT</title>
+    <style>
+        body { 
+            background: #f0f2f5; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: Arial, sans-serif; 
+        }
+        h1 { color: #2c3e50; margin-bottom: 20px; }
+        .btn-call { 
+            width: 250px; 
+            height: 250px; 
+            border-radius: 50%; 
+            border: 10px solid #fff;
+            background: linear-gradient(145deg, #2ecc71, #27ae60);
+            color: white; 
+            font-size: 26px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2); 
+            transition: 0.2s;
+        }
+        .btn-call:active { transform: scale(0.9); }
+        .footer { margin-top: 20px; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+
+    <h1>SHIP NHANH BMT</h1>
+    <button class="btn-call" onclick="goiXe()">BẤM GỌI XE</button>
+    <p class="footer">Yêu cầu sẽ được gửi đến nhóm tài xế ngay lập tức</p>
+
+    <script>
+        // Thông tin của bạn đã được tích hợp sẵn
+        const TOKEN = '8251293797:AAE5A40riCoy1beLSk1PR3ISitWKdMjccgw';
+        const CHAT_ID = '-1003423253125';
+
+        function goiXe() {
+            const time = new Date().toLocaleTimeString('vi-VN');
+            const message = `📢 SHIP NHANH BMT\\n🔔 CÓ KHÁCH ĐẶT XE!\\n⏰ Lúc: ${time}`;
+            
+            fetch(`https://api.telegram.org{TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(message)}`)
+            .then(res => {
+                if(res.ok) alert("✅ Đã báo tài xế thành công!");
+                else alert("❌ Có lỗi xảy ra, vui lòng kiểm tra lại Token/Chat ID.");
+            })
+            .catch(err => alert("Lỗi kết nối mạng!"));
+        }
+    </script>
+</body>
+</html>
